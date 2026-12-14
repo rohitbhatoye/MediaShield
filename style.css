@@ -528,3 +528,15 @@ header,
 .stDeployButton {
     display: none !important;
 }
+.st-key-back_navigation_container {
+    position: fixed !important;
+    bottom: 20px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 130px !important;
+    display: flex !important;
+    justify-content: center !important;
+    z-index: 999999 !important;
+    background: transparent !important;
+    pointer-events: none !important;
+}

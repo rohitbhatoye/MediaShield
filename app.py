@@ -239,9 +239,10 @@ with st.sidebar:
     if LOGO_PATH.exists():
         st.image(str(LOGO_PATH), use_container_width=True)
 
-    st.caption("SCAN • DETECT • STAY SAFE")
+    
 
     st.divider()
+    page = st.session_state.page
 
     page = st.radio(
         "Navigation",
@@ -249,34 +250,48 @@ with st.sidebar:
         key="page",
         on_change=track_page_change
     )
+   
+
+
 
 
 # ==========================================
-# BACK AND FORWARD BUTTONS
+# FIXED BACK BUTTON
 # ==========================================
 
-back_col, forward_col = st.columns(2)
+st.markdown("""
+<style>
 
-with back_col:
-    st.button(
-        "← Back",
-        key="back_navigation",
-        use_container_width=True,
-        disabled=st.session_state.history_index == 0,
-        on_click=go_back
-    )
+/* Fix only the Back button */
+.st-key-back_navigation {
+    position: fixed !important;
+    bottom: 20px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 130px !important;
+    z-index: 999999 !important;
+}
 
-with forward_col:
-    st.button(
-        "Forward →",
-        key="forward_navigation",
-        use_container_width=True,
-        disabled=(
-            st.session_state.history_index
-            >= len(st.session_state.page_history) - 1
-        ),
-        on_click=go_forward
-    )
+.st-key-back_navigation button {
+    width: 130px !important;
+    min-height: 45px !important;
+    background: #008F3B !important;
+    color: white !important;
+    border: 1px solid #00FF66 !important;
+    border-radius: 12px !important;
+    font-weight: bold !important;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
+st.button(
+    "← Back",
+    key="back_navigation",
+    on_click=go_back,
+    disabled=st.session_state.history_index == 0,
+    type="secondary"
+)
 
 
 # ==========================================
@@ -293,7 +308,7 @@ if page == "Dashboard":
 MediaShield is a free online cybersecurity tool to scan suspicious links,
 detect potential phishing messages, and analyze images and QR codes.
 Protect yourself from online scams and digital threats.
-</p>>
+</p>
             <div class="hero-caption">
     Free Online Cybersecurity | Link Scanner | Phishing Detection | Image & QR Safety
 </div>
@@ -1081,3 +1096,236 @@ elif page == "Image & QR Scanner":
 
                     st.error("QR scanning could not be completed.")
                     print("QR SCAN ERROR:", error)
+
+# ==========================================
+# SECURITY AWARENESS CENTRE
+# ==========================================
+
+elif page == "Security Awareness":
+
+    st.title("🛡️ Security Awareness Centre")
+    st.write(
+        "Learn how to identify online scams, protect your "
+        "personal information and stay safe in the digital world."
+    )
+
+    st.markdown("---")
+
+    st.subheader("🔐 1. Protect Your Personal Information")
+
+    col1, col2 = st.columns(2, gap="large")
+
+    with col1:
+        with st.container(border=True):
+            st.markdown("### 🔑 OTP & Banking Safety")
+            st.write(
+                "• Never share your OTP with anyone.\n\n"
+                "• Never disclose your ATM PIN, CVV or passwords.\n\n"
+                "• Banks do not need your OTP to receive money.\n\n"
+                "• Contact your bank through its official channels."
+            )
+
+    with col2:
+        with st.container(border=True):
+            st.markdown("### 💳 UPI Payment Safety")
+            st.write(
+                "• Enter your UPI PIN only to authorise a payment.\n\n"
+                "• You do not need a PIN to receive money.\n\n"
+                "• Verify the receiver's name before paying.\n\n"
+                "• Never approve an unknown payment request."
+            )
+
+    st.markdown("---")
+
+    st.subheader("🌐 2. Identify Common Online Scams")
+
+    with st.expander("🎣 Phishing Websites & Fake Links"):
+        st.write(
+            "Scammers create fake websites that imitate banks, "
+            "government portals and popular services."
+        )
+        st.write(
+            "**Warning signs:**\n"
+            "- Misspelled website addresses.\n"
+            "- Unexpected login or payment requests.\n"
+            "- Messages creating urgency or fear.\n"
+            "- Requests for OTP, passwords or banking details."
+        )
+        st.info(
+            "Safety Tip: Open important websites by typing "
+            "their official address yourself."
+        )
+
+    with st.expander("📩 Fake SMS, KYC & Banking Messages"):
+        st.write(
+            "Fraudulent messages may threaten account suspension, "
+            "SIM blocking or expired KYC to pressure users."
+        )
+        st.write(
+            "**Warning signs:**\n"
+            "- Urgent account-blocking threats.\n"
+            "- Unknown customer-care numbers.\n"
+            "- Suspicious links and attachments.\n"
+            "- Requests to install remote-access applications."
+        )
+        st.info(
+            "Safety Tip: Verify messages directly with the "
+            "official bank or service."
+        )
+
+    with st.expander("📱 QR Code & UPI Scams"):
+        st.write(
+            "A QR code can open a website, initiate a payment "
+            "request or display other information."
+        )
+        st.write(
+            "**Stay protected:**\n"
+            "- Check the destination before opening it.\n"
+            "- Never enter your UPI PIN to receive money.\n"
+            "- Verify the payment amount and receiver.\n"
+            "- Avoid scanning QR codes from unknown sources."
+        )
+
+    with st.expander("📂 Fake Apps & Suspicious Files"):
+        st.write(
+            "Fraudulent applications and files may request "
+            "unnecessary permissions or expose personal information."
+        )
+        st.write(
+            "**Stay protected:**\n"
+            "- Download apps from trusted official stores.\n"
+            "- Check the developer and app permissions.\n"
+            "- Avoid unknown APK files and attachments.\n"
+            "- Keep your operating system and apps updated."
+        )
+
+    st.markdown("---")
+
+    st.subheader("🔒 3. Social Media Account Security")
+
+    st.markdown("""
+    - Use a different, strong password for every account.
+    - Enable two-factor authentication (2FA).
+    - Never share login verification codes.
+    - Avoid unknown links in comments and direct messages.
+    - Review active login sessions regularly.
+    - Do not share sensitive personal information publicly.
+    """)
+
+    st.markdown("---")
+
+    st.subheader("🚨 4. What To Do If You Face Online Financial Fraud")
+
+    st.warning(
+        "Act quickly. Contact your bank or payment provider "
+        "immediately and report the incident."
+    )
+
+    st.markdown("""
+    **India's official cybercrime reporting options:**
+
+    1. Call **1930** for the National Cyber Crime Helpline.
+    2. Visit the official portal: https://cybercrime.gov.in/
+    3. Inform your bank or payment provider.
+    4. Preserve transaction IDs, messages and relevant evidence.
+    """)
+
+    st.markdown("---")
+
+    st.subheader("🧠 5. Test Your Cyber Safety Knowledge")
+
+    questions = [
+        {
+            "question": "Someone asks for your OTP to receive money. What should you do?",
+            "options": [
+                "Share the OTP",
+                "Reject the request",
+                "Share only half the OTP"
+            ],
+            "answer": "Reject the request",
+            "explanation": "An OTP should never be shared. You do not need an OTP to receive money."
+        },
+        {
+            "question": "You receive a message threatening immediate bank account blocking through an unknown link. What should you do?",
+            "options": [
+                "Open the link immediately",
+                "Verify through the official bank channel",
+                "Enter your banking details"
+            ],
+            "answer": "Verify through the official bank channel",
+            "explanation": "Urgent threats and unknown links are common phishing warning signs."
+        },
+        {
+            "question": "When should you enter your UPI PIN?",
+            "options": [
+                "To receive money",
+                "To claim a prize",
+                "To authorise a payment"
+            ],
+            "answer": "To authorise a payment",
+            "explanation": "Your UPI PIN authorises payments. Never enter it to receive money."
+        },
+        {
+            "question": "What is a safer way to download an application?",
+            "options": [
+                "From an unknown link",
+                "From a trusted official app store",
+                "From a random message attachment"
+            ],
+            "answer": "From a trusted official app store",
+            "explanation": "Use trusted sources and check the app developer and permissions."
+        }
+    ]
+
+    if "awareness_answers" not in st.session_state:
+        st.session_state.awareness_answers = {}
+
+    for i, question in enumerate(questions):
+        st.markdown(f"**Q{i + 1}. {question['question']}**")
+
+        st.radio(
+            "Choose your answer:",
+            question["options"],
+            key=f"awareness_q_{i}"
+        )
+
+    if st.button("Submit Quiz", use_container_width=True):
+
+        score = 0
+
+        for i, question in enumerate(questions):
+            selected = st.session_state.get(f"awareness_q_{i}")
+
+            if selected == question["answer"]:
+                score += 1
+
+        st.session_state.awareness_answers = {
+            "score": score,
+            "submitted": True
+        }
+
+    if st.session_state.get("awareness_answers", {}).get("submitted"):
+
+        score = st.session_state.awareness_answers["score"]
+
+        st.markdown("---")
+        st.subheader("📊 Your Quiz Result")
+
+        st.metric("Correct Answers", f"{score}/{len(questions)}")
+
+        if score == len(questions):
+            st.success("Excellent! You have strong cyber safety awareness.")
+        elif score >= 2:
+            st.info("Good effort! Review the explanations below.")
+        else:
+            st.warning("Keep learning. Review the safety tips above.")
+
+        for i, question in enumerate(questions):
+            st.write(f"**Q{i + 1}: {question['answer']}**")
+            st.caption(question["explanation"])
+
+    st.markdown("---")
+
+    st.success(
+        "Stay Alert. Think Before You Click. Stay Safe with MediaShield."
+    )
