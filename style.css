@@ -1,31 +1,60 @@
 
-/* =====================================================
-   MEDIASHIELD — LIGHT BLACK / NEON GREEN / RED THEME
-===================================================== */
 
-:root {
-    --bg-main: #f8ce73;
-    --bg-secondary: #FFFFFF;
-    --bg-card: #FFFFFF;
+/* =================================
+   MEDIASHIELD — PREMIUM SIDEBAR
+================================= */
 
-    --black: #111C15;
-    --black-soft: #1D2B21;
-
-    --green: #00C853;
-    --green-dark: #009B40;
-    --green-light: #E5F8EC;
-
-    --red: #EF4444;
-    --red-light: #FEECEC;
-
-    --orange: #D97706;
-
-    --text-dark: #14251A;
-    --text-main: #34443A;
-    --muted: #718078;
-
-    --border: #DCE8DF;
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #b0b5b3, #ccd1cf) !important;
+    border-right: 1px solid rgba(0, 255, 102, 0.25) !important;
 }
+
+[data-testid="stSidebar"] [data-testid="stSidebarContent"] {
+    padding: 22px 14px !important;
+}
+
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+    color: #00ff66 !important;
+    font-weight: 800 !important;
+    letter-spacing: 2px !important;
+}
+
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label {
+    color: #d8e8de !important;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] {
+    gap: 9px !important;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    background: #cad0cd !important;
+    border: 1px solid #1d3528 !important;
+    border-radius: 10px !important;
+    padding: 11px 12px !important;
+    transition: all 0.2s ease !important;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+    background: #153522 !important;
+    border-color: #00ff66 !important;
+    transform: translateX(3px);
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+    background: #123b25 !important;
+    border: 1px solid #00ff66 !important;
+    box-shadow: 0 0 12px rgba(0, 255, 102, 0.15) !important;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) p {
+    color: #00ff66 !important;
+    font-weight: 700 !important;
+}
+
 
 /* MAIN BACKGROUND */
 
@@ -361,6 +390,49 @@ p, li, label {
     color: #34443A !important;
 }
 
+/* EQUAL SIZE SIDEBAR MENU ITEMS */
+
+[data-testid="stSidebar"] [role="radiogroup"] {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    width: 100% !important;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    width: 100% !important;
+    min-height: 48px !important;
+    height: 48px !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 0 14px !important;
+    border-radius: 10px !important;
+    display: flex !important;
+    align-items: center !important;
+    border: 1px solid #b3c0b9 !important;
+    background: #c9cdcb !important;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label > div {
+    align-items: center !important;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label p {
+    margin: 0 !important;
+    line-height: 1.2 !important;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+    background: #153522 !important;
+    border-color: #00ff66 !important;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+    background: #123b25 !important;
+    border: 1px solid #00ff66 !important;
+}
+
+
 /* METRICS */
 
 [data-testid="stMetric"] {
@@ -569,4 +641,47 @@ footer {
     max-width: 96% !important;
     margin-left: auto !important;
     margin-right: auto !important;
+}
+/* HIDE FOOTER */
+footer {
+    display: none !important;
+}
+
+[data-testid="stFooter"] {
+    display: none !important;
+}
+
+[data-testid="stStatusWidget"] {
+    display: none !important;
+}
+
+/* FORCE EQUAL SIDEBAR MENU WIDTH */
+
+[data-testid="stSidebar"] [data-testid="stRadio"] {
+    width: 100% !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] > div {
+    width: 100% !important;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] > label {
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    box-sizing: border-box !important;
+    flex: 0 0 48px !important;
+}
+/* Hide Streamlit hosting badge */
+[data-testid="stAppDeployButton"] {
+    display: none !important;
 }

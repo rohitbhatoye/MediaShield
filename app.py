@@ -21,6 +21,7 @@ LOGO_PATH = Path(__file__).resolve().parent / "logo.png"
 
 st.set_page_config(
     page_title="MediaShield",
+     page_icon="logo.png",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -72,6 +73,8 @@ if "history_index" not in st.session_state:
 if "current_page" not in st.session_state:
     st.session_state.current_page = st.session_state.page
 
+if "sidebar_open" not in st.session_state:
+    st.session_state.sidebar_open = True
 
 def track_page_change():
 
@@ -235,21 +238,19 @@ def show_result(result):
 
 with st.sidebar:
 
+    st.markdown("## MediaShield ")
+
     if LOGO_PATH.exists():
         st.image(str(LOGO_PATH), use_container_width=True)
 
-    
-
     st.divider()
-    page = st.session_state.page
 
     page = st.radio(
-        "Navigation",
+        "Select Page",
         PAGES,
         key="page",
         on_change=track_page_change
     )
-   
 
 
 
