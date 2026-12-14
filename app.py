@@ -20,11 +20,10 @@ LOGO_PATH = Path(__file__).resolve().parent / "logo.png"
 LOGO_PATH = Path(__file__).resolve().parent / "logo.png"
 
 st.set_page_config(
-    page_title="MediaShield | Cybersecurity",
+    page_title="Free Online Cybersecurity Tools | MediaShield",
     page_icon=str(LOGO_PATH),
     layout="wide"
 )
-
 
 # ==========================================
 # LOAD CSS
