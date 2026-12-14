@@ -1,0 +1,523 @@
+
+/* =====================================================
+   MEDIASHIELD — BLACK / NEON GREEN / RED
+   Textured Cybersecurity Dashboard
+===================================================== */
+
+:root {
+    --bg-main: #050706;
+    --bg-secondary: #0A100C;
+    --bg-card: #0D1510;
+    --green: #00FF66;
+    --green-dark: #00B84A;
+    --red: #FF2525;
+    --white: #F3F7F4;
+    --text: #C2CEC5;
+    --muted: #84928A;
+    --green-border: rgba(0,255,102,0.30);
+    --red-border: rgba(255,37,37,0.30);
+}
+
+/* ================= MAIN TEXTURED BACKGROUND ================= */
+
+.stApp {
+    background:
+        repeating-linear-gradient(
+            135deg,
+            rgba(255,255,255,0.018) 0px,
+            rgba(255,255,255,0.018) 1px,
+            transparent 1px,
+            transparent 5px
+        ),
+        radial-gradient(circle at 10% 10%, rgba(0,255,102,0.13), transparent 32%),
+        radial-gradient(circle at 90% 85%, rgba(255,37,37,0.10), transparent 30%),
+        linear-gradient(135deg, #030504, #0A100C 55%, #050706) !important;
+    color: var(--white);
+}
+
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"],
+[data-testid="stMainBlockContainer"] {
+    background: transparent !important;
+}
+
+[data-testid="stHeader"] {
+    background: rgba(5,7,6,0.85) !important;
+}
+
+.block-container {
+    max-width: 1450px !important;
+    padding-top: 2rem !important;
+    padding-bottom: 3rem !important;
+}
+
+/* ================= SIDEBAR ================= */
+
+[data-testid="stSidebar"] {
+    background:
+        repeating-linear-gradient(
+            135deg,
+            rgba(255,255,255,0.015) 0px,
+            rgba(255,255,255,0.015) 1px,
+            transparent 1px,
+            transparent 5px
+        ),
+        linear-gradient(180deg, #0B120D, #040605) !important;
+    border-right: 1px solid var(--green-border);
+}
+
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+    color: var(--white) !important;
+}
+
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label {
+    color: var(--text) !important;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    border-radius: 10px;
+    padding: 9px;
+    transition: 0.25s ease;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+    background: rgba(0,255,102,0.12);
+}
+
+/* ================= TYPOGRAPHY ================= */
+
+h1, h2, h3, h4 {
+    color: var(--white) !important;
+    font-weight: 750 !important;
+    letter-spacing: -0.4px;
+}
+
+h1 {
+    text-shadow: 0 0 18px rgba(0,255,102,0.15);
+}
+
+p, li, label {
+    color: var(--text);
+}
+
+[data-testid="stCaptionContainer"] {
+    color: var(--muted) !important;
+}
+
+/* ================= HERO SECTION ================= */
+
+.hero-section {
+    position: relative;
+    overflow: hidden;
+    padding: 45px 40px;
+    margin-bottom: 30px;
+    border-radius: 22px;
+
+    background:
+        repeating-linear-gradient(
+            135deg,
+            rgba(255,255,255,0.025) 0px,
+            rgba(255,255,255,0.025) 1px,
+            transparent 1px,
+            transparent 6px
+        ),
+        radial-gradient(ellipse at 5% 10%, rgba(0,255,102,0.22), transparent 45%),
+        radial-gradient(ellipse at 95% 90%, rgba(255,37,37,0.18), transparent 45%),
+        linear-gradient(120deg, #101A12, #080B09);
+
+    border: 1px solid rgba(0,255,102,0.38);
+
+    box-shadow:
+        0 15px 45px rgba(0,0,0,0.45),
+        0 0 25px rgba(0,255,102,0.08),
+        inset 0 1px 0 rgba(255,255,255,0.06);
+
+    animation: heroAppear 0.8s ease both;
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 8px 15px;
+    margin-bottom: 17px;
+    border-radius: 30px;
+    color: var(--green);
+    background: rgba(0,255,102,0.08);
+    border: 1px solid var(--green-border);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.hero-section h1 {
+    font-size: clamp(32px,4vw,49px) !important;
+    margin: 0 0 12px 0;
+    background: linear-gradient(90deg, #FFFFFF, #00FF66, #B8FFC9);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-section p {
+    color: #D0DCD3;
+    font-size: 17px;
+}
+
+.hero-caption {
+    color: #91A397;
+    font-size: 13px;
+}
+
+/* ================= DASHBOARD CARDS ================= */
+
+.st-key-link_card,
+.st-key-message_card,
+.st-key-qr_card,
+.st-key-image_card {
+    min-height: 350px;
+    padding: 23px 21px !important;
+    border-radius: 19px !important;
+
+    background:
+        repeating-linear-gradient(
+            135deg,
+            rgba(255,255,255,0.018) 0px,
+            rgba(255,255,255,0.018) 1px,
+            transparent 1px,
+            transparent 6px
+        ),
+        linear-gradient(145deg, #111B14, #080C09) !important;
+
+    border: 1px solid var(--green-border) !important;
+
+    box-shadow:
+        0 12px 35px rgba(0,0,0,0.35),
+        inset 0 1px 0 rgba(255,255,255,0.04);
+
+    transition: transform 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.st-key-message_card,
+.st-key-image_card {
+    border-color: var(--red-border) !important;
+}
+
+.st-key-link_card:hover,
+.st-key-qr_card:hover {
+    transform: translateY(-6px);
+    border-color: var(--green) !important;
+    box-shadow: 0 0 25px rgba(0,255,102,0.16);
+}
+
+.st-key-message_card:hover,
+.st-key-image_card:hover {
+    transform: translateY(-6px);
+    border-color: var(--red) !important;
+    box-shadow: 0 0 25px rgba(255,37,37,0.16);
+}
+
+/* ================= TOOL ICONS ================= */
+
+.tool-icon {
+    width: 53px;
+    height: 53px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    font-size: 27px;
+    font-weight: 800;
+    margin-bottom: 19px;
+    transition: transform 0.3s ease;
+}
+
+.cyan-icon,
+.purple-icon,
+.pink-icon {
+    color: var(--green);
+    background: rgba(0,255,102,0.10);
+    border: 1px solid var(--green-border);
+    box-shadow: 0 0 18px rgba(0,255,102,0.08);
+}
+
+.st-key-message_card .tool-icon,
+.st-key-image_card .tool-icon {
+    color: var(--red);
+    background: rgba(255,37,37,0.10);
+    border-color: var(--red-border);
+}
+
+/* ================= CARD TEXT ================= */
+
+.tool-tag {
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    margin-bottom: 10px;
+}
+
+.st-key-link_card h3,
+.st-key-message_card h3,
+.st-key-qr_card h3,
+.st-key-image_card h3 {
+    color: #FFFFFF !important;
+    font-size: 21px !important;
+    font-weight: 750 !important;
+    margin-bottom: 12px;
+}
+
+.st-key-link_card p,
+.st-key-message_card p,
+.st-key-qr_card p,
+.st-key-image_card p {
+    color: #AEBBB2 !important;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* ================= BUTTONS ================= */
+
+.stButton > button {
+    position: relative;
+    overflow: hidden;
+    min-height: 44px;
+    border-radius: 10px !important;
+    color: #FFFFFF !important;
+
+    background: linear-gradient(105deg, #008F3B, #00D957) !important;
+    border: 1px solid rgba(0,255,102,0.55) !important;
+
+    font-weight: 750 !important;
+    box-shadow: 0 5px 18px rgba(0,255,102,0.14);
+
+    transition: all 0.2s ease !important;
+}
+
+.stButton > button:hover {
+    border-color: var(--green) !important;
+    box-shadow: 0 0 18px rgba(0,255,102,0.32);
+    transform: translateY(-2px);
+}
+
+.stButton > button:active {
+    transform: scale(0.96) !important;
+    filter: brightness(1.3);
+}
+
+.stButton > button:focus-visible {
+    outline: 2px solid var(--green) !important;
+    outline-offset: 4px;
+}
+
+/* ================= SAFETY PANEL ================= */
+
+.safety-panel {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 24px 27px;
+    border-radius: 18px;
+
+    background:
+        repeating-linear-gradient(
+            135deg,
+            rgba(255,255,255,0.015) 0px,
+            rgba(255,255,255,0.015) 1px,
+            transparent 1px,
+            transparent 6px
+        ),
+        linear-gradient(110deg, rgba(0,255,102,0.12), rgba(255,37,37,0.08));
+
+    border: 1px solid rgba(0,255,102,0.25);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+.safety-icon {
+    font-size: 30px;
+}
+
+.safety-panel h3 {
+    color: #FFFFFF !important;
+    margin: 0 0 8px 0;
+}
+
+.safety-panel p {
+    color: #B6C3BA;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* ================= INPUT FIELDS ================= */
+
+.stTextInput input,
+.stTextArea textarea {
+    background: #0C130E !important;
+    color: #F3F7F4 !important;
+    border: 1px solid rgba(0,255,102,0.25) !important;
+    border-radius: 10px !important;
+}
+
+.stTextInput input:focus,
+.stTextArea textarea:focus {
+    border-color: var(--green) !important;
+    box-shadow: 0 0 12px rgba(0,255,102,0.14) !important;
+}
+
+/* ================= SELECT BOX ================= */
+
+[data-baseweb="select"] > div {
+    background: #0C130E !important;
+    border-color: rgba(0,255,102,0.25) !important;
+    color: #FFFFFF !important;
+}
+
+/* ================= METRICS ================= */
+
+[data-testid="stMetric"] {
+    background: rgba(13,21,16,0.90);
+    padding: 17px;
+    border: 1px solid var(--green-border);
+    border-radius: 14px;
+}
+
+[data-testid="stMetricValue"] {
+    color: var(--green) !important;
+}
+
+/* ================= PROGRESS BAR ================= */
+
+.stProgress > div > div > div {
+    background: linear-gradient(90deg, #008F3B, #00FF66) !important;
+}
+
+/* ================= EXPANDER ================= */
+
+[data-testid="stExpander"] {
+    background: rgba(13,21,16,0.85);
+    border: 1px solid var(--green-border);
+    border-radius: 13px;
+}
+
+/* ================= ALERTS ================= */
+
+[data-testid="stAlert"] {
+    background: rgba(13,21,16,0.90);
+    border: 1px solid rgba(0,255,102,0.22);
+    border-radius: 13px;
+}
+
+/* ================= DIVIDERS ================= */
+
+hr {
+    border-color: rgba(0,255,102,0.18) !important;
+}
+
+/* ================= LINKS ================= */
+
+a {
+    color: var(--green) !important;
+}
+
+/* ================= SCROLLBAR ================= */
+
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: #050706;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(#00FF66, #B00020);
+    border-radius: 10px;
+}
+
+/* ================= FOOTER ================= */
+
+footer {
+    visibility: hidden;
+}
+
+/* ================= ANIMATIONS ================= */
+
+@keyframes heroAppear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.st-key-link_card,
+.st-key-message_card,
+.st-key-qr_card,
+.st-key-image_card {
+    animation: cardAppear 0.6s ease both;
+}
+
+.st-key-link_card:hover .tool-icon,
+.st-key-message_card:hover .tool-icon,
+.st-key-qr_card:hover .tool-icon,
+.st-key-image_card:hover .tool-icon {
+    transform: translateY(-4px) rotate(-5deg);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+    .block-container {
+        padding-top: 1rem !important;
+    }
+
+    .hero-section {
+        padding: 27px 21px;
+    }
+
+    .hero-section h1 {
+        font-size: 30px !important;
+    }
+
+    .st-key-link_card,
+    .st-key-message_card,
+    .st-key-qr_card,
+    .st-key-image_card {
+        min-height: 250px;
+        padding: 18px !important;
+    }
+
+    .safety-panel {
+        padding: 18px;
+    }
+}
+
+/* ================= ACCESSIBILITY ================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
