@@ -521,3 +521,10 @@ footer {
         transition: none !important;
     }
 }
+/* Hide Streamlit top toolbar */
+#MainMenu,
+header,
+[data-testid="stToolbar"],
+.stDeployButton {
+    display: none !important;
+}
