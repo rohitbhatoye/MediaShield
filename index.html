@@ -5,22 +5,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
- 
-<title>Free Phishing Link Scanner & Scam Detector | MediaShield</title>
+    <title>Free Phishing Link Scanner & Scam Detector | MediaShield</title>
 
-<meta name="description" content="Scan suspicious URLs, detect potential phishing messages, and check image and QR code security with MediaShield, a free online cybersecurity tool.">
+    <meta name="description" content="Scan suspicious URLs, analyze potential phishing messages, and check image and QR code security with MediaShield, a free online cybersecurity tool.">
 
-<meta name="keywords" content="free phishing link scanner, suspicious URL checker, scam message detector, QR code security checker, online cybersecurity tools, image security scanner">
+    <meta name="keywords" content="free phishing link scanner, suspicious URL checker, scam message detector, QR code security checker, online cybersecurity tools, image security scanner">
 
-<meta name="robots" content="index, follow">
-
+    <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#080d18">
+
+    <link rel="canonical" href="https://rohitbhatoye.github.io/MediaShield/">
 
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
@@ -46,7 +50,7 @@
         }
 
         .hero h1 {
-            font-size: 42px;
+            font-size: clamp(30px, 5vw, 44px);
             margin-bottom: 20px;
         }
 
@@ -66,21 +70,28 @@
             text-decoration: none;
             font-weight: bold;
             border-radius: 7px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #ffffff;
+            transform: translateY(-3px);
         }
 
         main {
-            max-width: 1000px;
+            max-width: 1100px;
             margin: auto;
             padding: 50px 22px;
         }
 
         section {
-            margin-bottom: 45px;
+            margin-bottom: 50px;
         }
 
         h2 {
             color: #00e5ff;
             margin-bottom: 15px;
+            font-size: 27px;
         }
 
         .tools {
@@ -92,16 +103,25 @@
         .tool {
             background: #111c2d;
             border: 1px solid #263b55;
-            padding: 22px;
+            padding: 24px;
             border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .tool:hover {
+            border-color: #00e5ff;
+            transform: translateY(-4px);
         }
 
         .tool h3 {
             color: #ffffff;
             margin-bottom: 10px;
+            font-size: 20px;
         }
 
-        .tool p, section p, li {
+        .tool p,
+        section p,
+        li {
             color: #c4d0df;
         }
 
@@ -109,11 +129,36 @@
             padding-left: 25px;
         }
 
+        li {
+            margin-bottom: 8px;
+        }
+
+        .note {
+            background: #111c2d;
+            border-left: 3px solid #00e5ff;
+            padding: 18px;
+            border-radius: 6px;
+        }
+
         footer {
             text-align: center;
             padding: 25px;
             border-top: 1px solid #243044;
             color: #9eacbd;
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                padding: 65px 18px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            main {
+                padding: 35px 18px;
+            }
         }
     </style>
 </head>
@@ -125,18 +170,21 @@
 </header>
 
 <div class="hero">
-    <h1><h1>Free Phishing Link Scanner & Online Cybersecurity Tools</h1></h1>
+
+    <h1>Free Phishing Link Scanner & Online Cybersecurity Tools</h1>
 
     <p>
-        MediaShield helps users check suspicious website links,
-        identify potential scam messages, and analyze images
-        and QR codes for possible digital security risks.
+        MediaShield is a free online cybersecurity platform that
+        helps users check suspicious website links, analyze potential
+        scam messages, and examine images and QR code destinations
+        for possible digital security risks.
     </p>
 
     <a class="btn"
        href="https://mediashield-wywcnkqm2f95s8wv982mht.streamlit.app/">
        Open MediaShield Scanner
     </a>
+
 </div>
 
 <main>
@@ -146,64 +194,105 @@
 
         <p>
             MediaShield is an online cybersecurity awareness and
-            scanning platform designed to help users recognize
+            scanning platform designed to help people recognize
             potential digital threats. It brings multiple security
             checking tools together in one simple interface.
+            Users can examine suspicious links, messages, image files
+            and QR code destinations using available security checks.
         </p>
     </section>
 
     <section>
-        <h2>Free Online Security Tools</h2>
+
+        <h2>Free Online Cybersecurity Tools</h2>
 
         <div class="tools">
 
             <div class="tool">
-                <h3>Link Scanner</h3>
+                <h3>Phishing Link Scanner</h3>
+
                 <p>
                     Check suspicious URLs using available threat
-                    intelligence sources and security checks.
+                    intelligence sources and security checks to
+                    identify known malicious links and potential risks.
                 </p>
             </div>
 
             <div class="tool">
-                <h3>Message Scanner</h3>
+                <h3>Scam Message Detector</h3>
+
                 <p>
-                    Analyze suspicious SMS messages, banking
-                    alerts and possible phishing attempts.
+                    Analyze suspicious SMS messages, fake KYC alerts,
+                    banking messages and potential phishing attempts
+                    to identify common scam warning signs.
                 </p>
             </div>
 
             <div class="tool">
-                <h3>Image Scanner</h3>
+                <h3>Image Security Scanner</h3>
+
                 <p>
-                    Examine supported image files, metadata
-                    and available file reputation information.
+                    Examine supported image files, file properties,
+                    metadata and available file hash reputation
+                    information for potential security concerns.
                 </p>
             </div>
 
             <div class="tool">
-                <h3>QR Code Safety</h3>
+                <h3>QR Code Safety Checker</h3>
+
                 <p>
-                    Inspect QR code destinations and identify
-                    potentially suspicious links.
+                    Inspect QR code destinations and examine the
+                    links they contain to identify potentially
+                    suspicious websites.
                 </p>
             </div>
 
         </div>
+
     </section>
 
     <section>
+
         <h2>How to Stay Safe Online</h2>
 
         <ul>
             <li>Never share your OTP, UPI PIN or banking password.</li>
-            <li>Verify website addresses before entering information.</li>
+            <li>Verify website addresses before entering personal information.</li>
             <li>Be careful with unexpected payment requests.</li>
             <li>Do not trust unknown links simply because they look official.</li>
+            <li>Verify unexpected KYC and bank alerts through official channels.</li>
+            <li>Avoid scanning QR codes from untrusted sources.</li>
         </ul>
+
     </section>
 
     <section>
+
+        <h2>Why Use MediaShield?</h2>
+
+        <p>
+            MediaShield brings different cybersecurity checking
+            features into one accessible platform. Its purpose is
+            to make basic digital safety checks easier to understand
+            for everyday internet users.
+        </p>
+
+        <br>
+
+        <div class="note">
+            <p>
+                <strong>Important:</strong> A clean scan does not
+                guarantee that a file, link or message is completely
+                safe. Always verify sensitive requests through
+                official sources.
+            </p>
+        </div>
+
+    </section>
+
+    <section>
+
         <h2>Start Using MediaShield</h2>
 
         <p>
@@ -213,8 +302,9 @@
 
         <a class="btn"
            href="https://mediashield-wywcnkqm2f95s8wv982mht.streamlit.app/">
-           Visit MediaShield
+           Visit MediaShield Scanner
         </a>
+
     </section>
 
 </main>
