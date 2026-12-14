@@ -20,11 +20,10 @@ LOGO_PATH = Path(__file__).resolve().parent / "logo.png"
 LOGO_PATH = Path(__file__).resolve().parent / "logo.png"
 
 st.set_page_config(
-    page_title="Free Online Cybersecurity Tools | MediaShield",
-    page_icon=str(LOGO_PATH),
-    layout="wide"
+    page_title="MediaShield",
+    layout="wide",
+    initial_sidebar_state="expanded"
 )
-
 # ==========================================
 # LOAD CSS
 # ==========================================
@@ -265,17 +264,17 @@ st.markdown("""
 /* Fix only the Back button */
 .st-key-back_navigation {
     position: fixed !important;
-    bottom: 20px !important;
-    left: 50% !important;
+    bottom: 10px !important;
+    left: 95% !important;
     transform: translateX(-50%) !important;
-    width: 130px !important;
+    width: 50px !important;
     z-index: 999999 !important;
 }
 
 .st-key-back_navigation button {
-    width: 130px !important;
+    width: 90px !important;
     min-height: 45px !important;
-    background: #008F3B !important;
+    background: #d78989 !important;
     color: white !important;
     border: 1px solid #00FF66 !important;
     border-radius: 12px !important;
