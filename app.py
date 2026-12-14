@@ -290,10 +290,14 @@ if page == "Dashboard":
         <div class="hero-section">
             <div class="hero-badge">🛡️ DIGITAL PROTECTION</div>
             <h1>Welcome to MediaShield</h1>
-            <p>Your image and digital security assistant.</p>
+            <p>
+MediaShield is a free online cybersecurity tool to scan suspicious links,
+detect potential phishing messages, and analyze images and QR codes.
+Protect yourself from online scams and digital threats.
+</p>>
             <div class="hero-caption">
-                Scan media. Detect threats. Stay protected.
-            </div>
+    Free Online Cybersecurity | Link Scanner | Phishing Detection | Image & QR Safety
+</div>
         </div>
     """, unsafe_allow_html=True)
 
