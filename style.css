@@ -57,12 +57,44 @@
 
 
 /* MAIN BACKGROUND */
+/* VISIBLE CYBER HEXAGON TEXTURE */
+
+/* 3D METALLIC CYBER BACKGROUND */
 
 .stApp {
-    background: linear-gradient(135deg, #84f697ce, #84f697cd) !important;
-    color: var(--text-main);
-}
+    background-color: #26332c !important;
 
+    background-image:
+        radial-gradient(
+            ellipse at 50% 10%,
+            rgba(0, 255, 102, 0.18),
+            transparent 55%
+        ),
+        repeating-linear-gradient(
+            30deg,
+            transparent 0px,
+            transparent 38px,
+            rgba(0, 255, 102, 0.22) 39px,
+            rgba(0, 255, 102, 0.22) 40px,
+            transparent 42px
+        ),
+        repeating-linear-gradient(
+            150deg,
+            transparent 0px,
+            transparent 38px,
+            rgba(0, 255, 102, 0.16) 39px,
+            rgba(0, 255, 102, 0.16) 40px,
+            transparent 42px
+        ),
+        linear-gradient(
+            145deg,
+            #39483e,
+            #1b2820 45%,
+            #344238
+        ) !important;
+
+    background-attachment: fixed !important;
+}
 [data-testid="stAppViewContainer"],
 [data-testid="stMain"],
 [data-testid="stMainBlockContainer"] {
@@ -187,7 +219,7 @@ p, li, label {
     padding: 23px 21px !important;
     border-radius: 19px !important;
 
-    background: #FFFFFF !important;
+    background: #ddd9d9 !important;
     border: 1px solid var(--border) !important;
 
     box-shadow: 0 8px 25px rgba(15,35,20,0.06);
@@ -260,7 +292,7 @@ p, li, label {
 .st-key-message_card h3,
 .st-key-qr_card h3,
 .st-key-image_card h3 {
-    color: var(--text-dark) !important;
+    color: var#47574C !important;
     font-size: 21px !important;
     font-weight: 750 !important;
     margin-bottom: 12px;
@@ -270,7 +302,7 @@ p, li, label {
 .st-key-message_card p,
 .st-key-qr_card p,
 .st-key-image_card p {
-    color: #47574C !important;
+    color: #1f2521 !important;
     font-size: 13px;
     line-height: 1.8;
 }
@@ -283,7 +315,7 @@ p, li, label {
     min-height: 44px;
     border-radius: 10px !important;
 
-    color: #FFFFFF !important;
+    color: #ffffff !important;
     background: linear-gradient(105deg, #d78989, #00C853) !important;
     border: 1px solid #009B40 !important;
 
@@ -338,7 +370,7 @@ p, li, label {
     padding: 24px 27px;
     border-radius: 18px;
 
-    background: linear-gradient(110deg, #E5F8EC, #F0F8F2);
+    background: linear-gradient(110deg, #dedada, #e4dede);
 
     border: 1px solid #C8EBD3;
     box-shadow: 0 8px 25px rgba(0,120,50,0.06);
@@ -349,7 +381,7 @@ p, li, label {
 }
 
 .safety-panel h3 {
-    color: var(--text-dark) !important;
+    color: #20221dfe !important;
     margin: 0 0 8px 0;
 }
 
@@ -684,4 +716,12 @@ footer {
 /* Hide Streamlit hosting badge */
 [data-testid="stAppDeployButton"] {
     display: none !important;
+}
+/* SCANNER SECTION HEADINGS */
+.st-key-link_card h3,
+.st-key-message_card h3,
+.st-key-qr_card h3,
+.st-key-image_card h3,
+.safety-panel h3 {
+    color: #29342d !important;
 }
