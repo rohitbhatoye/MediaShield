@@ -47,6 +47,25 @@ def load_css():
 
 
 load_css()
+#
+VIDEO_PATH = Path(__file__).resolve().parent / "cyber_background.mp4"
+
+if VIDEO_PATH.exists():
+    video_bytes = VIDEO_PATH.read_bytes()
+
+    import base64
+    video_base64 = base64.b64encode(video_bytes).decode("utf-8")
+
+    st.markdown(
+        f"""
+        <div id="mediashield-main-video">
+            <video autoplay muted loop playsinline>
+                <source src="data:video/mp4;base64,{video_base64}" type="video/mp4">
+            </video>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
 
 
 # ==========================================
@@ -236,22 +255,28 @@ def show_result(result):
 # SIDEBAR
 # ==========================================
 
+
 with st.sidebar:
 
-    st.markdown("## MediaShield ")
+   
 
-    if LOGO_PATH.exists():
-        st.image(str(LOGO_PATH), use_container_width=True)
+    st.markdown("## MediaShield")
+
+    logo = Image.open(LOGO_PATH).convert("RGBA")
+
+    background = Image.new("RGBA", logo.size, "#07151A")
+    background.alpha_composite(logo)
+
+    logo = background.convert("RGB")
+
+    st.image(logo, width=150)
 
     st.divider()
-
     page = st.radio(
         "Select Page",
         PAGES,
-        key="page",
-        on_change=track_page_change
+        key="page"
     )
-
 
 
 
