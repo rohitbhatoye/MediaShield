@@ -714,3 +714,28 @@ footer,
 [data-testid="stSidebar"] [data-testid="stSidebarContent"] {
     background: transparent !important;
 }
+/* MOBILE PERFORMANCE OPTIMIZATION */
+
+@media (max-width: 768px) {
+
+    #mediashield-main-video {
+        display: none !important;
+    }
+
+    [data-testid="stAppViewContainer"] {
+        background: #050E13 !important;
+    }
+
+    [data-testid="stMain"] {
+        background: transparent !important;
+    }
+
+    * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    video {
+        display: none !important;
+    }
+}
