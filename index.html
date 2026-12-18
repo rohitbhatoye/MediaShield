@@ -33,6 +33,34 @@
             color: #ffffff;
             line-height: 1.7;
         }
+        /* =================================
+   MEDIASHIELD ANIMATED BACKGROUND
+================================= */
+
+body {
+    background: #080d18;
+    position: relative;
+    isolation: isolate;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: rgba(5, 12, 20, 0.72);
+    pointer-events: none;
+}
+
+#cyber-background {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    pointer-events: none;
+}
 
         header {
             padding: 22px 8%;
@@ -114,7 +142,7 @@
         }
 
         .tool h3 {
-            color: #d49c9c;
+            color: #d4d0d0;
             margin-bottom: 10px;
             font-size: 20px;
         }
@@ -164,6 +192,9 @@
 </head>
 
 <body>
+    <video id="cyber-background" autoplay muted loop playsinline>
+    <source src="cyber_background.mp4" type="video/mp4">
+</video>
 
 <header>
     <h2>🛡️ MediaShield</h2>
