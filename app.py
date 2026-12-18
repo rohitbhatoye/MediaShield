@@ -1354,3 +1354,22 @@ elif page == "Security Awareness":
     st.success(
         "Stay Alert. Think Before You Click. Stay Safe with MediaShield."
     )
+st.markdown("""
+<style>
+footer,
+footer *,
+[data-testid="stFooter"],
+[data-testid="stFooter"] *,
+.viewerBadge_container__1QSob,
+.viewerBadge_link__1S137,
+a[href*="streamlit.io"] {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+}
+
+#MainMenu {
+    display: none !important;
+}
+</style>
+""", unsafe_allow_html=True)
